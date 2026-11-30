@@ -41,7 +41,15 @@ func setEngagementCookie(w http.ResponseWriter, engagementIDHex string) {
 }
 
 func clearEngagementCookie(w http.ResponseWriter) {
-	http.SetCookie(w, &http.Cookie{Name: engagementCookieName, Value: "", Path: "/", MaxAge: -1})
+	http.SetCookie(w, &http.Cookie{
+		Name:     engagementCookieName,
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: true,
+		SameSite: http.SameSiteLaxMode,
+		Secure:   adminCookieSecure(),
+	})
 }
 
 // engagementChatRoom maps an engagement to operator chat room name (Slack/Discord label or stable fallback).
