@@ -174,7 +174,15 @@ func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
 		_ = dbconnections.DeleteMFAChallenge(ctx, c.Value)
 	}
 	clearEngagementCookie(w)
-	http.SetCookie(w, &http.Cookie{Name: cookieName, Value: "", Path: "/", MaxAge: -1})
+	http.SetCookie(w, &http.Cookie{
+		Name:     cookieName,
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: true,
+		SameSite: http.SameSiteLaxMode,
+		Secure:   adminCookieSecure(),
+	})
 	s.clearMFACookie(w)
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }
