@@ -48,7 +48,14 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 FROM golang:1.26.11-bookworm
 
 # Refresh OS packages to pick up Debian security updates in the golang base image.
+# Explicitly name packages with known CVEs so the layer is rebuilt with current fixes.
 RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+     bsdutils \
+     libc-bin \
+     libmount1 \
+     linux-libc-dev \
+     mount \
   && apt-get upgrade -y --no-install-recommends \
   && rm -rf /var/lib/apt/lists/*
 
