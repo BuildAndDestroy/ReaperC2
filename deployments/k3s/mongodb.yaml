@@ -82,6 +82,8 @@ spec:
                 - /scripts/mongo-healthcheck.sh
             initialDelaySeconds: 30
             periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
           resources:
             requests:
               memory: "256Mi"
