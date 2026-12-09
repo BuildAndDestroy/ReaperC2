@@ -77,6 +77,8 @@ spec:
               port: 8443
             initialDelaySeconds: 45
             periodSeconds: 30
+          securityContext:
+            allowPrivilegeEscalation: false
           resources:
             requests:
               memory: "256Mi"
